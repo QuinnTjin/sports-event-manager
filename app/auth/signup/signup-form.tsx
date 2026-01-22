@@ -1,9 +1,10 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -30,7 +31,6 @@ type SignupFormValues = z.infer<typeof signupSchema>
 
 export default function SignupForm() {
   const [isPending, startTransition] = useTransition()
-  const [error, setError] = useState<string | null>(null)
 
   const form = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
@@ -42,8 +42,6 @@ export default function SignupForm() {
   })
 
   function onSubmit(values: SignupFormValues) {
-    setError(null)
-
     startTransition(async () => {
       const formData = new FormData()
       formData.append("email", values.email)
@@ -53,7 +51,7 @@ export default function SignupForm() {
       const result = await signup(formData)
 
       if (!result.success) {
-        setError(result.error)
+        toast.error(result.error)
       }
       // If successful, the server action will redirect to dashboard
     })
@@ -62,13 +60,6 @@ export default function SignupForm() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        {/* Error message */}
-        {error && (
-          <div className="rounded-md bg-destructive/15 p-3 text-sm text-destructive">
-            {error}
-          </div>
-        )}
-
         {/* Email */}
         <FormField
           control={form.control}
