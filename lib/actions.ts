@@ -1,8 +1,9 @@
-'use server'
-
 /**
  * Generic action helper for type-safe server actions with consistent error handling
  * This ensures all server actions follow the same pattern and return predictable results
+ *
+ * NOTE: This file does NOT use 'use server' because it exports utility functions and classes.
+ * Server actions that use these utilities should have 'use server' in their own files.
  */
 
 /**
@@ -39,6 +40,11 @@ export function createAction<TInput extends any[], TOutput>(
       const data = await action(...args)
       return { success: true, data }
     } catch (error) {
+      // Re-throw Next.js redirect and notFound errors so they work properly
+      if (isRedirectError(error)) {
+        throw error
+      }
+
       console.error('Action error:', error)
 
       // Extract error message
@@ -49,6 +55,19 @@ export function createAction<TInput extends any[], TOutput>(
       return { success: false, error: errorMessage }
     }
   }
+}
+
+/**
+ * Check if an error is a Next.js redirect or notFound error
+ * These need to be re-thrown to work properly
+ */
+function isRedirectError(error: unknown): boolean {
+  if (typeof error === 'object' && error !== null && 'digest' in error) {
+    const digest = (error as { digest?: string }).digest
+    return typeof digest === 'string' &&
+           (digest.startsWith('NEXT_REDIRECT') || digest === 'NEXT_NOT_FOUND')
+  }
+  return false
 }
 
 /**
