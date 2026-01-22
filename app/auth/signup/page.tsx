@@ -1,6 +1,5 @@
 import Link from "next/link"
 import SignupForm from "./signup-form"
-import GoogleSignInButton from "../login/google-signin-button"
 
 export default function SignupPage() {
   return (
@@ -12,14 +11,6 @@ export default function SignupPage() {
         </p>
 
         <SignupForm />
-
-        <div className="my-6 flex items-center">
-          <div className="flex-1 border-t border-gray-300 dark:border-gray-700" />
-          <span className="px-4 text-sm text-gray-500 dark:text-gray-400">Or</span>
-          <div className="flex-1 border-t border-gray-300 dark:border-gray-700" />
-        </div>
-
-        <GoogleSignInButton />
 
         <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
           Already have an account?{" "}
