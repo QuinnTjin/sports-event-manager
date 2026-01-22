@@ -91,7 +91,7 @@ export const createEvent = createAction(async (formData: FormData) => {
 
   const result = eventSchema.safeParse(rawData)
   if (!result.success) {
-    throw new ValidationError(result.error.errors[0].message)
+    throw new ValidationError(result.error.issues[0].message)
   }
 
   const eventData: EventInsert = {
@@ -139,7 +139,7 @@ export const updateEvent = createAction(async (eventId: string, formData: FormDa
 
   const result = eventSchema.safeParse(rawData)
   if (!result.success) {
-    throw new ValidationError(result.error.errors[0].message)
+    throw new ValidationError(result.error.issues[0].message)
   }
 
   const eventData: EventUpdate = result.data

@@ -38,7 +38,7 @@ export const login = createAction(async (formData: FormData) => {
 
   const result = loginSchema.safeParse(rawData)
   if (!result.success) {
-    throw new ValidationError(result.error.errors[0].message)
+    throw new ValidationError(result.error.issues[0].message)
   }
 
   const { email, password } = result.data
@@ -74,7 +74,7 @@ export const signup = createAction(async (formData: FormData) => {
 
   const result = signupSchema.safeParse(rawData)
   if (!result.success) {
-    throw new ValidationError(result.error.errors[0].message)
+    throw new ValidationError(result.error.issues[0].message)
   }
 
   const { email, password } = result.data
